@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git checkout:*)",
+      "Bash(pip install:*)",
+      "Bash(python -c \"from database.models import Base, User, Node, File, Chunk, ChunkPlacement; print\\('Models import OK'\\); print\\('Tables:', list\\(Base.metadata.tables.keys\\(\\)\\)\\)\")",
+      "Bash(alembic upgrade:*)",
+      "Bash(python -c ':*)",
+      "Bash(rm ultra_store.db)",
+      "Bash(alembic current:*)"
+    ]
+  }
+}
