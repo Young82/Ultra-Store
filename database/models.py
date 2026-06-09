@@ -107,6 +107,9 @@ class File(Base):
     m_value: Mapped[int] = mapped_column(Integer, nullable=False)
     # Increments on each update. Used for conflict resolution during index sync.
     version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    # Size of the encrypted blob received from the client — used to strip erasure-coding
+    # padding after reconstruction. Distinct from size_bytes (original plaintext size).
+    encrypted_size: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     # Watermark for catch-up sync: peers request "all changes since updated_at X".
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False
